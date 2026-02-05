@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:livo_project/data/models/activity_model.dart';
 import 'package:livo_project/modules/activities/widgets/curveappbarclipper.dart';
-import 'package:livo_project/modules/activities/widgets/activity_card.dart';
 import 'package:livo_project/modules/activities/widgets/activity_header.dart';
 import 'package:livo_project/themes/apps_color.dart';
 import 'package:intl/intl.dart';
@@ -9,26 +7,7 @@ import 'package:intl/intl.dart';
 class ActivityView extends StatelessWidget {
   const ActivityView({super.key});
 
-  final List<Activity> activities = const [
-    Activity(
-      icon: Icons.event_available,
-      title: 'Meeting dengan Tim',
-      time: '2025-07-06 09:00:00',
-      description: 'Diskusi target mingguan dan pembagian tugas.',
-    ),
-    Activity(
-      icon: Icons.task_alt,
-      title: 'Selesai Review Proposal',
-      time: '2025-07-05 16:30:00',
-      description: 'Proposal proyek aplikasi mobile telah selesai direview.',
-    ),
-    Activity(
-      icon: Icons.notifications_active,
-      title: 'Pengingat Deadline',
-      time: '2025-07-07 12:00:00',
-      description: 'Deadline pengumpulan laporan proyek ERP.',
-    ),
-  ];
+
 
   String formatDateTime(String dateTimeStr) {
     final dateTime = DateTime.parse(dateTimeStr);
@@ -76,22 +55,8 @@ class ActivityView extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          Expanded(
-            child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              itemCount: activities.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
-              itemBuilder: (context, index) {
-                final act = activities[index];
-                return ActivityCard(
-                  icon: act.icon,
-                  title: act.title,
-                  dateTimeFormatted: formatDateTime(act.time),
-                  description: act.description,
-                );
-              },
-            ),
-          ),
+       
+        
         ],
       ),
     );

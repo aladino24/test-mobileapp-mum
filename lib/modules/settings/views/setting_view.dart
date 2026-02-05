@@ -1,9 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:livo_project/modules/settings/widgets/setting_tile.dart';
 import 'package:livo_project/themes/apps_color.dart';
 
+import '../../../routes/routes_name.dart';
+
 class SettingView extends StatelessWidget {
   const SettingView({super.key});
+
+  Future<void> _logout() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
+    Get.offAllNamed(RoutesName.login); 
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -11,7 +21,6 @@ class SettingView extends StatelessWidget {
       backgroundColor: const Color(0xFFF9F9F9),
       body: Column(
         children: [
-          // Modern AppBars
           Container(
             decoration: const BoxDecoration(
               color: AppsColors.primaryColor,
@@ -46,60 +55,25 @@ class SettingView extends StatelessWidget {
 
           const SizedBox(height: 10),
 
-          // Body
           Expanded(
             child: ListView(
-              children: const [
-                SettingTile(
+              children: [
+                const SettingTile(
                   label: 'Pengaturan Akun',
                   icon: Icons.person_outline,
                   iconColor: Colors.green,
                   onTap: null,
                 ),
-                SettingTile(
-                  label: 'Bahasa',
-                  icon: Icons.language,
-                  iconColor: Colors.orange,
-                  onTap: null,
-                ),
-                SettingTile(
-                  label: 'Tema Aplikasi',
-                  icon: Icons.dark_mode,
-                  iconColor: Colors.blueGrey,
-                  onTap: null,
-                ),
-                SettingTile(
-                  label: 'Pusat Bantuan',
-                  icon: Icons.chat_bubble_outline,
-                  iconColor: Colors.purple,
-                  onTap: null,
-                ),
-                SettingTile(
-                  label: 'Hapus Semua Data',
-                  icon: Icons.delete_outline,
-                  iconColor: Colors.red,
-                  onTap: null,
-                ),
-                SettingTile(
-                  label: 'Pulihkan Data',
-                  icon: Icons.restore,
-                  iconColor: Colors.blue,
-                  onTap: null,
-                ),
-                SettingTile(
-                  label: 'Periksa Pembaruan',
-                  icon: Icons.download,
-                  iconColor: Colors.teal,
-                  onTap: null,
-                ),
+
                 SettingTile(
                   label: 'Keluar',
                   icon: Icons.logout,
                   iconColor: Colors.black,
-                  onTap: null,
+                  onTap: _logout,
                 ),
-                SizedBox(height: 30),
-                Center(
+
+                const SizedBox(height: 30),
+                const Center(
                   child: Text(
                     'Versi Aplikasi v1.1',
                     style: TextStyle(
@@ -108,7 +82,7 @@ class SettingView extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
               ],
             ),
           ),

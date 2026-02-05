@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:livo_project/routes/routes_name.dart';
+import 'package:livo_project/modules/auth/controllers/login_controller.dart';
 import 'package:livo_project/themes/apps_color.dart';
 
 class LoginCustomerPage extends StatelessWidget {
@@ -8,6 +8,8 @@ class LoginCustomerPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(LoginController());
+
     return Scaffold(
       backgroundColor: AppsColors.primaryAlmostWhiteColor,
       body: Center(
@@ -46,6 +48,7 @@ class LoginCustomerPage extends StatelessWidget {
 
                 // Email Field
                 TextField(
+                  controller: controller.usernameController,
                   decoration: InputDecoration(
                     labelText: "Username",
                     prefixIcon: const Icon(Icons.person),
@@ -58,6 +61,7 @@ class LoginCustomerPage extends StatelessWidget {
 
                 // Password Field
                 TextField(
+                  controller: controller.passwordController,
                   decoration: InputDecoration(
                     labelText: "Password",
                     prefixIcon: const Icon(Icons.lock),
@@ -73,23 +77,28 @@ class LoginCustomerPage extends StatelessWidget {
                 const SizedBox(height: 30),
 
                 // Login Button
-                SizedBox(
+                Obx(() => SizedBox(
                   width: double.infinity,
                   height: 50,
                   child: ElevatedButton(
-                    onPressed: () {
-                           Get.offAllNamed(RoutesName.main);
-                    },
+                    onPressed: controller.isLoading.value
+                        ? null
+                        : () => controller.login(),
                     style: ElevatedButton.styleFrom(
+                      backgroundColor: AppsColors.primaryColor,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      backgroundColor: AppsColors.primaryColor,
                     ),
-                    child: const Text("Login",
-                        style: TextStyle(fontSize: 18, color: Colors.white)),
+                    child: controller.isLoading.value
+                        ? const CircularProgressIndicator(color: Colors.white)
+                        : const Text(
+                            "Login",
+                            style: TextStyle(fontSize: 18, color: Colors.white),
+                          ),
                   ),
-                ),
+                )),
+
                 const SizedBox(height: 20),
 
                 // Register

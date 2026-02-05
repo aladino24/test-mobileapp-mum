@@ -1,2 +1,0 @@
-D:/LIVO PROJECT/livo-project/android/app/.cxx/Debug/163u3x3g/armeabi-v7a/CMakeFiles/edit_cache.dir
-D:/LIVO PROJECT/livo-project/android/app/.cxx/Debug/163u3x3g/armeabi-v7a/CMakeFiles/rebuild_cache.dir

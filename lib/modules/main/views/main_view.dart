@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:livo_project/modules/activities/views/activity_view.dart';
-import 'package:livo_project/modules/favorites/views/favorite_view.dart';
 import 'package:livo_project/modules/home/views/home_view.dart';
 import 'package:livo_project/modules/settings/views/setting_view.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
@@ -14,7 +13,6 @@ class MainView extends StatelessWidget {
     return [
       const HomeView(),
       const ActivityView(),
-      const FavoriteView(),
       const SettingView(),
     ];
   }
@@ -33,12 +31,7 @@ class MainView extends StatelessWidget {
         activeColorPrimary: const Color(0xFFD5671D),
         inactiveColorPrimary: Colors.grey,
       ),
-      PersistentBottomNavBarItem(
-        icon: const Icon(Icons.favorite),
-        title: ("Favorit"),
-        activeColorPrimary: const Color(0xFFD5671D),
-        inactiveColorPrimary: Colors.grey,
-      ),
+  
       PersistentBottomNavBarItem(
         icon: const Icon(Icons.settings),
         title: ("Pengaturan"),
